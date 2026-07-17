@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurants — RT Foodland</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div class="loader-screen"><div class="loader-ring"></div></div>
+<div id="navbar-mount"></div>
+
+<div class="page-banner">
+  <div class="container">
+    <h1>All Restaurants</h1>
+    <p class="breadcrumb">Home / Restaurants</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="hero-search" style="max-width:520px;margin-bottom:26px;">
+      <i class="fa-solid fa-magnifying-glass" style="align-self:center;margin-left:10px;color:var(--primary)"></i>
+      <input type="text" id="searchInput" placeholder="Search restaurant or cuisine...">
+    </div>
+
+    <div class="filter-bar" id="catFilters"></div>
+    <div class="filter-bar">
+      <button class="filter-chip active" data-sort="default">Recommended</button>
+      <button class="filter-chip" data-sort="rating">Rating: High to Low</button>
+      <button class="filter-chip" data-sort="time">Delivery Time</button>
+      <button class="filter-chip" data-sort="near">Nearest First</button>
+    </div>
+
+    <p style="margin:20px 0 10px;font-size:13.5px;" id="resultCount"></p>
+    <div class="cards-grid-4" id="restList"></div>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/components.js"></script>
+<script>
+renderNavbar('restaurants');
+
+let activeCat = RT.qs('cat') || 'all';
+let activeSort = 'default';
+let query = RT.qs('q') || '';
+document.getElementById('searchInput').value = query;
+
+const catBtns = ['all', ...CATEGORIES.map(c=>c.id)];
+document.getElementById('catFilters').innerHTML = catBtns.map(c => {
+  const label = c==='all' ? 'All' : CATEGORIES.find(x=>x.id===c).name;
+  return `<button class="filter-chip ${activeCat===c?'active':''}" data-cat="${c}">${label}</button>`;
+}).join('');
+
+function restCardHtml(r){
+  return `
+  <div class="card rest-card reveal" onclick="window.location.href='restaurant-details.html?id=${r.id}'">
+    <div class="img-wrap">
+      <img src="${r.banner}" alt="${r.name}">
+      <span class="status ${r.open?'open':'closed'}">${r.open?'Open Now':'Closed'}</span>
+      <div class="offer-strip"><i class="fa-solid fa-tag"></i> ${r.offer}</div>
+    </div>
+    <div class="body">
+      <h4>${r.name}</h4>
+      <p class="cuisine">${r.cuisine}</p>
+      <div class="meta-row">
+        <span class="rating-pill"><i class="fa-solid fa-star"></i> ${r.rating}</span>
+        <span><i class="fa-regular fa-clock"></i> ${r.time}</span>
+        <span class="dot">•</span><span>${r.distance}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  let list = RESTAURANTS.slice();
+  if(activeCat !== 'all'){
+    const foodRestIds = FOODS.filter(f=>f.cat===activeCat).map(f=>f.restId);
+    list = list.filter(r => foodRestIds.includes(r.id));
+  }
+  if(query.trim()){
+    const q = query.toLowerCase();
+    list = list.filter(r => r.name.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q));
+  }
+  if(activeSort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  if(activeSort==='time') list.sort((a,b)=>parseInt(a.time)-parseInt(b.time));
+  if(activeSort==='near') list.sort((a,b)=>parseFloat(a.distance)-parseFloat(b.distance));
+
+  document.getElementById('resultCount').textContent = `${list.length} restaurant${list.length!==1?'s':''} found`;
+  document.getElementById('restList').innerHTML = list.length ? list.map(restCardHtml).join('') :
+    `<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-utensils"></i><h3>No restaurants found</h3><p>Try a different search or category.</p></div>`;
+  RT.scrollReveal();
+}
+
+document.getElementById('catFilters').addEventListener('click', e=>{
+  const btn = e.target.closest('.filter-chip'); if(!btn) return;
+  document.querySelectorAll('#catFilters .filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat; render();
+});
+document.querySelectorAll('[data-sort]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-sort]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); activeSort = btn.dataset.sort; render();
+  });
+});
+document.getElementById('searchInput').addEventListener('input', e=>{ query = e.target.value; render(); });
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* ============================================
+   RT FOODLAND — ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+@keyframes rotateFull{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,.45);}50%{box-shadow:0 0 0 14px rgba(255,107,53,0);}}
+@keyframes wobble{0%,100%{transform:rotate(0);}25%{transform:rotate(-4deg);}75%{transform:rotate(4deg);}}
+@keyframes dashMove{to{stroke-dashoffset:0;}}
+@keyframes tickPop{0%{transform:scale(0);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+@keyframes riderMove{0%{left:0;}100%{left:calc(100% - 46px);}}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+
+.reveal{opacity:0;animation:fadeInUp .7s ease forwards;}
+.reveal-left{opacity:0;animation:slideInLeft .7s ease forwards;}
+.reveal-right{opacity:0;animation:slideInRight .7s ease forwards;}
+.reveal-scale{opacity:0;animation:scaleIn .6s ease forwards;}
+.delay-1{animation-delay:.1s;}
+.delay-2{animation-delay:.2s;}
+.delay-3{animation-delay:.3s;}
+.delay-4{animation-delay:.4s;}
+.delay-5{animation-delay:.5s;}
+
+.hover-float:hover{animation:bounce 1s ease infinite;}
+.spin-slow{animation:rotateFull 12s linear infinite;}
+.pulse{animation:pulseGlow 2s infinite;}
+
+.page-enter{animation:fadeIn .4s ease;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+}

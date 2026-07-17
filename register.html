@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — RT Foodland</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div class="loader-screen"><div class="loader-ring"></div></div>
+<div id="navbar-mount"></div>
+
+<div class="auth-wrap">
+  <div class="auth-box reveal-scale" id="registerStep">
+    <h2>Create Account 🍔</h2>
+    <p class="sub">Join RT Foodland and get 50% OFF on your first order.</p>
+
+    <form id="registerForm" novalidate>
+      <div class="form-group" id="nameGroup">
+        <label>Full Name</label>
+        <div class="input-wrap"><i class="fa-regular fa-user"></i><input type="text" id="name" placeholder="John Doe" required></div>
+        <span class="form-error">Please enter your full name.</span>
+      </div>
+      <div class="form-group" id="emailGroup">
+        <label>Email Address</label>
+        <div class="input-wrap"><i class="fa-regular fa-envelope"></i><input type="email" id="email" placeholder="you@example.com" required></div>
+        <span class="form-error">Please enter a valid email address.</span>
+      </div>
+      <div class="form-group" id="phoneGroup">
+        <label>Phone Number</label>
+        <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="tel" id="phone" placeholder="98765 43210" maxlength="10" required></div>
+        <span class="form-error">Please enter a valid 10-digit mobile number.</span>
+      </div>
+      <div class="form-group" id="passGroup">
+        <label>Password</label>
+        <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="password" placeholder="Create a password" required></div>
+        <span class="form-error">Password must be at least 6 characters.</span>
+      </div>
+      <div class="form-group" id="cpassGroup">
+        <label>Confirm Password</label>
+        <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="cpassword" placeholder="Confirm your password" required></div>
+        <span class="form-error">Passwords do not match.</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Send OTP &amp; Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+    <p class="auth-foot">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <div class="auth-box reveal-scale" id="otpStep" style="display:none;">
+    <h2>Verify OTP 🔐</h2>
+    <p class="sub">We've sent a 4-digit code to <b id="otpPhoneDisplay" style="color:var(--dark)"></b></p>
+    <div class="otp-row">
+      <input type="text" maxlength="1" class="otp-box">
+      <input type="text" maxlength="1" class="otp-box">
+      <input type="text" maxlength="1" class="otp-box">
+      <input type="text" maxlength="1" class="otp-box">
+    </div>
+    <p style="font-size:12.5px;margin:14px 0 22px;">Didn't receive the code? <a href="#" style="color:var(--primary);font-weight:600;" onclick="RT.toast('OTP resent!','success');return false;">Resend OTP</a></p>
+    <button class="btn btn-primary btn-block" onclick="verifyOtp()">Verify &amp; Create Account</button>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/components.js"></script>
+<script>
+renderNavbar('register');
+let pendingUser = null;
+
+document.querySelectorAll('.otp-box').forEach((box,idx,arr) => {
+  box.addEventListener('input', () => { if(box.value && arr[idx+1]) arr[idx+1].focus(); });
+});
+
+document.getElementById('registerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const fields = {
+    name: document.getElementById('name'),
+    email: document.getElementById('email'),
+    phone: document.getElementById('phone'),
+    password: document.getElementById('password'),
+    cpassword: document.getElementById('cpassword')
+  };
+  const groups = {
+    name: document.getElementById('nameGroup'), email: document.getElementById('emailGroup'),
+    phone: document.getElementById('phoneGroup'), password: document.getElementById('passGroup'),
+    cpassword: document.getElementById('cpassGroup')
+  };
+  Object.values(groups).forEach(clearFieldError);
+  let valid = true;
+  if(fields.name.value.trim().length < 3){ showFieldError(groups.name,'Please enter your full name.'); valid=false; }
+  if(!validateEmail(fields.email.value)){ showFieldError(groups.email,'Please enter a valid email address.'); valid=false; }
+  if(!validatePhone(fields.phone.value)){ showFieldError(groups.phone,'Please enter a valid 10-digit mobile number.'); valid=false; }
+  if(fields.password.value.length < 6){ showFieldError(groups.password,'Password must be at least 6 characters.'); valid=false; }
+  if(fields.cpassword.value !== fields.password.value){ showFieldError(groups.cpassword,'Passwords do not match.'); valid=false; }
+  if(!valid) return;
+
+  pendingUser = { name: fields.name.value.trim(), email: fields.email.value.trim(), phone: fields.phone.value.trim(), password: fields.password.value };
+  document.getElementById('otpPhoneDisplay').textContent = '+91 ' + pendingUser.phone;
+  document.getElementById('registerStep').style.display = 'none';
+  document.getElementById('otpStep').style.display = 'block';
+  RT.toast('OTP sent (use any 4 digits for this demo)', 'info');
+});
+
+function verifyOtp(){
+  const digits = Array.from(document.querySelectorAll('.otp-box')).map(b=>b.value);
+  if(digits.some(d=>!d)){ RT.toast('Please enter the complete 4-digit OTP','error'); return; }
+  const res = Auth.register(pendingUser);
+  if(res.ok){
+    RT.toast('Account created successfully!','success');
+    setTimeout(()=> window.location.href='home.html', 900);
+  } else {
+    RT.toast(res.msg,'error');
+  }
+}
+</script>
+</body>
+</html>

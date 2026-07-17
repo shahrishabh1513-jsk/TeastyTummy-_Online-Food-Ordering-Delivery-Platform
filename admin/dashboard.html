@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — RT Foodland</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+<div class="loader-screen"><div class="loader-ring"></div></div>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="logo"><span class="bag" style="width:36px;height:36px;border-radius:10px;"><i class="fa-solid fa-utensils"></i></span>RT <span style="color:var(--secondary)">Admin</span></div>
+    <a href="#" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="#" onclick="RT.toast('Restaurant management UI','info');return false;"><i class="fa-solid fa-store"></i> Restaurants</a>
+    <a href="#" onclick="RT.toast('Food management UI','info');return false;"><i class="fa-solid fa-pizza-slice"></i> Food Items</a>
+    <a href="#" onclick="showOrders();return false;"><i class="fa-solid fa-receipt"></i> Orders</a>
+    <a href="#" onclick="RT.toast('Customer management UI','info');return false;"><i class="fa-solid fa-users"></i> Customers</a>
+    <a href="#" onclick="RT.toast('Delivery rider management UI','info');return false;"><i class="fa-solid fa-motorcycle"></i> Delivery Riders</a>
+    <a href="#" onclick="RT.toast('Analytics dashboard UI','info');return false;"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+    <hr style="border-color:#333;margin:16px 0;">
+    <a href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Website</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div><h2 style="color:var(--dark);font-size:24px;">Dashboard Overview</h2><p style="font-size:13px;">Welcome back, here's what's happening today.</p></div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <button class="icon-btn dark-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+        <button class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge">5</span></button>
+        <img src="https://i.pravatar.cc/80?img=60" style="width:44px;height:44px;border-radius:50%;" alt="Admin">
+      </div>
+    </div>
+
+    <div class="cards-grid-4" style="margin-bottom:30px;">
+      <div class="stat-card reveal">
+        <div class="icon" style="background:var(--gradient-primary);"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <b id="statRevenue">₹0</b><span class="label">Total Revenue</span><span class="change">▲ 12.4% this month</span>
+      </div>
+      <div class="stat-card reveal delay-1">
+        <div class="icon" style="background:var(--gradient-accent);"><i class="fa-solid fa-receipt"></i></div>
+        <b id="statOrdersCount">0</b><span class="label">Total Orders</span><span class="change">▲ 8.1% this month</span>
+      </div>
+      <div class="stat-card reveal delay-2">
+        <div class="icon" style="background:linear-gradient(135deg,#6C63FF,#8E86FF);"><i class="fa-solid fa-users"></i></div>
+        <b id="statCustomers">0</b><span class="label">Registered Customers</span><span class="change">▲ 5.6% this month</span>
+      </div>
+      <div class="stat-card reveal delay-3">
+        <div class="icon" style="background:linear-gradient(135deg,#FF9F1C,#FFC15E);"><i class="fa-solid fa-store"></i></div>
+        <b>10</b><span class="label">Active Restaurants</span><span class="change">▲ 2 new this month</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-bottom:30px;">
+      <div class="card reveal" style="padding:26px;">
+        <h4 style="color:var(--dark);margin-bottom:22px;">Weekly Revenue</h4>
+        <div class="bar-chart" id="barChart" style="margin-bottom:20px;"></div>
+      </div>
+      <div class="card reveal delay-1" style="padding:26px;">
+        <h4 style="color:var(--dark);margin-bottom:18px;">Order Categories</h4>
+        <div id="catBreakdown" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="padding:0;overflow:hidden;">
+      <div style="padding:22px 26px;display:flex;justify-content:space-between;align-items:center;">
+        <h4 style="color:var(--dark);">Latest Orders</h4>
+        <button class="btn btn-sm btn-outline" onclick="RT.toast('Exported orders as CSV','success')">Export</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="ordersTable">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+const orders = Orders.get();
+const users = Auth.getUsers();
+const totalRevenue = orders.reduce((s,o)=>s+o.totals.grandTotal, 0) + 284650;
+document.getElementById('statRevenue').textContent = RT.fmt(totalRevenue);
+document.getElementById('statOrdersCount').textContent = (orders.length + 1245).toLocaleString('en-IN');
+document.getElementById('statCustomers').textContent = (users.length + 892).toLocaleString('en-IN');
+
+const weekData = [
+  {d:'Mon',v:62},{d:'Tue',v:78},{d:'Wed',v:55},{d:'Thu',v:90},{d:'Fri',v:120},{d:'Sat',v:145},{d:'Sun',v:100}
+];
+const maxV = Math.max(...weekData.map(w=>w.v));
+document.getElementById('barChart').innerHTML = weekData.map(w=>`
+  <div class="bar" style="height:${(w.v/maxV*100)}%;"><span>${w.d}</span></div>
+`).join('');
+
+const catCounts = {};
+FOODS.forEach(f=>{ catCounts[f.cat] = (catCounts[f.cat]||0)+1; });
+const topCats = Object.entries(catCounts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+const catMaxV = Math.max(...topCats.map(c=>c[1]));
+document.getElementById('catBreakdown').innerHTML = topCats.map(([cat,count])=>{
+  const label = CATEGORIES.find(c=>c.id===cat)?.name || cat;
+  return `
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;"><span>${label}</span><span>${count} items</span></div>
+    <div style="height:8px;background:var(--bg);border-radius:10px;overflow:hidden;"><div style="height:100%;width:${(count/catMaxV*100)}%;background:var(--gradient-primary);border-radius:10px;"></div></div>
+  </div>`;
+}).join('');
+
+const demoOrders = [
+  { id:'RTF702214', cust:'Aarav Shah', items:3, total:589, status:'delivered', date:'Today, 2:15 PM' },
+  { id:'RTF702199', cust:'Priya Mehta', items:2, total:349, status:'preparing', date:'Today, 1:48 PM' },
+  { id:'RTF702178', cust:'Rohan Patel', items:5, total:912, status:'pending', date:'Today, 1:20 PM' },
+  { id:'RTF702150', cust:'Sneha Joshi', items:1, total:149, status:'delivered', date:'Today, 12:55 PM' },
+  { id:'RTF702133', cust:'Kunal Desai', items:4, total:730, status:'delivered', date:'Today, 12:10 PM' }
+];
+const allOrders = [...orders.map(o=>({ id:o.id, cust:o.address?.name||'Guest', items:o.items.length, total:o.totals.grandTotal, status:'delivered', date:new Date(o.date).toLocaleString('en-IN') })), ...demoOrders];
+
+function showOrders(){
+  document.getElementById('ordersTableBody').innerHTML = allOrders.map(o=>`
+    <tr>
+      <td><b style="color:var(--dark);">${o.id}</b></td><td>${o.cust}</td><td>${o.items} items</td><td>${RT.fmt(o.total)}</td>
+      <td><span class="status-pill ${o.status}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span></td><td>${o.date}</td>
+    </tr>
+  `).join('');
+}
+showOrders();
+</script>
+</body>
+</html>

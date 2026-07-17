@@ -1,244 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discover - YumyTummy</title>
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/home.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Dashboard — RT Foodland</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
-    <!-- Loader -->
-    <div class="loader-wrapper" id="loader">
-        <div class="loader">
-            <div class="loader-circle"></div>
-            <div class="loader-logo">YT</div>
-        </div>
+<div class="loader-screen"><div class="loader-ring"></div></div>
+<div id="navbar-mount"></div>
+
+<section style="padding:34px 0 10px;">
+  <div class="container">
+    <div class="glass reveal" style="border-radius:var(--radius-lg);padding:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <div>
+        <p style="font-size:13px;color:var(--primary);font-weight:600;"><i class="fa-solid fa-location-dot"></i> <span id="locName">Navrangpura, Ahmedabad</span> <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></p>
+        <h2 style="font-size:26px;color:var(--dark);margin-top:6px;" id="greetUser">Hey there, what are you craving today?</h2>
+      </div>
+      <form class="hero-search" style="margin:0;max-width:380px;" onsubmit="event.preventDefault(); window.location.href='restaurant.html?q='+encodeURIComponent(this.q.value);">
+        <i class="fa-solid fa-magnifying-glass" style="align-self:center;margin-left:10px;color:var(--primary)"></i>
+        <input type="text" name="q" placeholder="Search food or restaurant...">
+        <button class="btn btn-primary btn-sm" type="submit">Go</button>
+      </form>
     </div>
+  </div>
+</section>
 
-    <!-- Header Component -->
-    <div id="header-placeholder"></div>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Categories</span><h2>What's on your mind?</h2></div></div>
+    <div class="cat-scroll" id="catScroll"></div>
+  </div>
+</section>
 
-    <main>
-        <!-- Hero Search Section -->
-        <section class="home-hero">
-            <div class="container">
-                <div class="home-hero-content fade-in">
-                    <h1>Hungry? You're at the right place</h1>
-                    <p>Order food from the best restaurants in your city</p>
-                    
-                    <div class="search-container">
-                        <div class="location-selector">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <select id="location">
-                                <option value="mumbai">Mumbai</option>
-                                <option value="delhi">Delhi NCR</option>
-                                <option value="bangalore">Bangalore</option>
-                                <option value="chennai">Chennai</option>
-                                <option value="kolkata">Kolkata</option>
-                                <option value="pune">Pune</option>
-                                <option value="hyderabad">Hyderabad</option>
-                                <option value="ahmedabad">Ahmedabad</option>
-                                <option value="jaipur">Jaipur</option>
-                                <option value="lucknow">Lucknow</option>
-                            </select>
-                        </div>
-                        <div class="search-box">
-                            <input type="text" id="searchInput" placeholder="Search for dishes or restaurants...">
-                            <button class="search-btn">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="popular-searches">
-                        <span>Popular:</span>
-                        <a href="#">Pizza</a>
-                        <a href="#">Burger</a>
-                        <a href="#">Biryani</a>
-                        <a href="#">Chinese</a>
-                        <a href="#">South Indian</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="section" style="background:var(--card);padding-top:0;">
+  <div class="container">
+    <div class="offer-strip-banner reveal">
+      <span><i class="fa-solid fa-gift"></i> 20+ live offers waiting for you — apply at checkout!</span>
+      <a href="cart.html" class="btn btn-sm btn-dark">View Coupons</a>
+    </div>
+    <div class="section-head"><div><span class="eyebrow">Just For You</span><h2>Recommended Restaurants</h2></div></div>
+    <div class="cards-grid-4" id="recommended"></div>
+  </div>
+</section>
 
-        <!-- Quick Filters -->
-        <section class="quick-filters">
-            <div class="container">
-                <div class="filter-scroll">
-                    <button class="filter-chip active">All</button>
-                    <button class="filter-chip">Offers</button>
-                    <button class="filter-chip">Pure Veg</button>
-                    <button class="filter-chip">New</button>
-                    <button class="filter-chip">Rating 4.5+</button>
-                    <button class="filter-chip">Fast Delivery</button>
-                    <button class="filter-chip">Under ₹299</button>
-                </div>
-            </div>
-        </section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Nearby</span><h2>Restaurants Near You</h2></div><a href="restaurant.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a></div>
+    <div class="cards-grid-4" id="nearby"></div>
+  </div>
+</section>
 
-        <!-- Brand Slider - Auto Scrolling -->
-        <section class="brand-slider-section">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Featured Brands</h2>
-                    <p class="section-description">Top restaurants partnered with us</p>
-                </div>
-                
-                <div class="slider-container">
-                    <button class="slider-arrow prev" id="brandPrev">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    
-                    <div class="brand-slider" id="brandSlider">
-                        <!-- Brands will be populated by JavaScript -->
-                    </div>
-                    
-                    <button class="slider-arrow next" id="brandNext">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
+<section class="section" style="background:var(--card);">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Hungry?</span><h2>Trending Foods</h2></div></div>
+    <div class="cards-grid-4" id="trending"></div>
+  </div>
+</section>
 
-        <!-- Top Selling Foods -->
-        <section class="top-selling">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Top Selling Foods</h2>
-                    <p class="section-description">Most ordered dishes this week</p>
-                </div>
-                
-                <div class="food-grid" id="topSellingGrid">
-                    <!-- Food items will be populated by JavaScript -->
-                </div>
-            </div>
-        </section>
+<a href="cart.html" class="floating-cart"><i class="fa-solid fa-cart-shopping"></i><span class="label">View Cart</span> <span class="badge-count cart-badge" style="display:none">0</span></a>
 
-        <!-- Popular Restaurants -->
-        <section class="restaurants">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Popular Restaurants</h2>
-                    <p class="section-description">Discover the best restaurants near you</p>
-                </div>
-                
-                <div class="restaurant-grid" id="restaurantGrid">
-                    <!-- Restaurants will be populated by JavaScript -->
-                </div>
-            </div>
-        </section>
+<div id="footer-mount"></div>
 
-        <!-- Offer Banner -->
-        <section class="offer-banner">
-            <div class="container">
-                <div class="banner-content fade-in">
-                    <div class="banner-text">
-                        <span class="offer-tag">Limited Time Offer</span>
-                        <h2>Get 50% OFF on first order</h2>
-                        <p>Use code: <span class="highlight">YUMMY50</span></p>
-                        <div class="offer-timer">
-                            <span>Offer ends in:</span>
-                            <div class="timer" id="offerTimer">
-                                <span class="timer-item">02</span>
-                                <span>:</span>
-                                <span class="timer-item">15</span>
-                                <span>:</span>
-                                <span class="timer-item">30</span>
-                            </div>
-                        </div>
-                        <a href="restaurant-menu.html?offer=first" class="btn btn-primary">Order Now</a>
-                    </div>
-                    <div class="banner-image">
-                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Offer">
-                    </div>
-                </div>
-            </div>
-        </section>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/components.js"></script>
+<script>
+Auth.requireAuth();
+renderNavbar('home');
+const user = Auth.currentUser();
+if(user) document.getElementById('greetUser').textContent = `Hey ${user.name.split(' ')[0]}, what are you craving today?`;
 
-        <!-- Cuisine Categories -->
-        <section class="cuisine-categories">
-            <div class="container">
-                <div class="section-header fade-in">
-                    <h2 class="section-title">Explore Cuisines</h2>
-                    <p class="section-description">Find your favorite cuisine</p>
-                </div>
-                
-                <div class="cuisine-grid">
-                    <div class="cuisine-card">
-                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Italian">
-                        <span>Italian</span>
-                    </div>
-                    <div class="cuisine-card">
-                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="American">
-                        <span>American</span>
-                    </div>
-                    <div class="cuisine-card">
-                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Indian">
-                        <span>Indian</span>
-                    </div>
-                    <div class="cuisine-card">
-                        <img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Chinese">
-                        <span>Chinese</span>
-                    </div>
-                    <div class="cuisine-card">
-                        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Japanese">
-                        <span>Japanese</span>
-                    </div>
-                    <div class="cuisine-card">
-                        <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Mexican">
-                        <span>Mexican</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+document.getElementById('catScroll').innerHTML = CATEGORIES.map(c => `
+  <a href="restaurant.html?cat=${c.id}" class="cat-chip"><span class="emoji">${c.emoji}</span><span>${c.name}</span></a>
+`).join('');
 
-        <!-- Download App Banner -->
-        <section class="app-banner">
-            <div class="container">
-                <div class="app-banner-content">
-                    <div class="app-banner-text">
-                        <h2>Download the YumyTummy App</h2>
-                        <p>Get exclusive offers, track your order in real-time, and much more</p>
-                        <div class="app-buttons">
-                            <a href="#" class="app-btn">
-                                <i class="fab fa-apple"></i>
-                                <span>App Store</span>
-                            </a>
-                            <a href="#" class="app-btn">
-                                <i class="fab fa-google-play"></i>
-                                <span>Google Play</span>
-                            </a>
-                        </div>
-                        <div class="qr-code">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://yumytummy.com/app" alt="QR Code">
-                            <span>Scan to download</span>
-                        </div>
-                    </div>
-                    <div class="app-banner-image">
-                        <img src="assets/images/app-preview.png" alt="App Preview">
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+function restCardHtml(r){
+  return `
+  <div class="card rest-card reveal" onclick="window.location.href='restaurant-details.html?id=${r.id}'">
+    <div class="img-wrap">
+      <img src="${r.banner}" alt="${r.name}">
+      <span class="status ${r.open?'open':'closed'}">${r.open?'Open Now':'Closed'}</span>
+      <div class="offer-strip"><i class="fa-solid fa-tag"></i> ${r.offer}</div>
+    </div>
+    <div class="body">
+      <h4>${r.name}</h4>
+      <p class="cuisine">${r.cuisine}</p>
+      <div class="meta-row">
+        <span class="rating-pill"><i class="fa-solid fa-star"></i> ${r.rating}</span>
+        <span><i class="fa-regular fa-clock"></i> ${r.time}</span>
+        <span class="dot">•</span><span>${r.distance}</span>
+      </div>
+    </div>
+  </div>`;
+}
+function foodCardHtml(f){
+  const isFav = Wishlist.has(f.id);
+  return `
+  <div class="card food-card reveal">
+    <div class="img-wrap" onclick="window.location.href='menu.html?id=${f.id}'"><img src="${f.img}" alt="${f.name}"></div>
+    <span class="badge-tag ${f.veg?'veg':''}"><i class="fa-solid ${f.veg?'fa-leaf':'fa-drumstick-bite'}"></i></span>
+    <button class="fav-btn ${isFav?'active':''}" onclick="event.stopPropagation(); this.classList.toggle('active'); Wishlist.toggle(${f.id})"><i class="fa-solid fa-heart"></i></button>
+    <div class="body">
+      <h4>${f.name}</h4><p class="desc">${f.desc}</p>
+      <div class="meta-row">
+        <span class="rating-pill"><i class="fa-solid fa-star"></i> ${f.rating}</span>
+        <div class="price-row"><span class="price">${RT.fmt(f.price)}</span><span class="old-price">${RT.fmt(f.oldPrice)}</span></div>
+      </div>
+      <button class="add-btn" onclick="Cart.add(${f.id})"><i class="fa-solid fa-plus"></i> Add to Cart</button>
+    </div>
+  </div>`;
+}
 
-    <!-- Footer Component -->
-    <div id="footer-placeholder"></div>
-
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/slider.js"></script>
-    <script src="assets/js/home.js"></script>
+document.getElementById('recommended').innerHTML = RESTAURANTS.slice(2,6).map(restCardHtml).join('');
+document.getElementById('nearby').innerHTML = RESTAURANTS.slice(0,4).map(restCardHtml).join('');
+document.getElementById('trending').innerHTML = FOODS.filter(f=>f.best).slice(0,4).map(foodCardHtml).join('');
+RT.scrollReveal();
+</script>
 </body>
 </html>

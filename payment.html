@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment — RT Foodland</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div class="loader-screen"><div class="loader-ring"></div></div>
+<div id="navbar-mount"></div>
+
+<div class="page-banner"><div class="container"><h1>Payment</h1><p class="breadcrumb">Cart / Address / Payment</p></div></div>
+
+<section class="section">
+  <div class="container">
+    <div class="stepper">
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Cart</div><div class="line"></div>
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Address</div><div class="line"></div>
+      <div class="step active"><span class="num">3</span> Payment</div><div class="line"></div>
+      <div class="step"><span class="num">4</span> Confirmed</div>
+    </div>
+
+    <div id="payWrap" style="display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:flex-start;">
+      <div class="reveal-left">
+        <h3 style="color:var(--dark);margin-bottom:18px;">Select Payment Method</h3>
+        <div id="payOptions"></div>
+        <button class="btn btn-primary btn-block" style="margin-top:10px;" id="payNowBtn">Pay <span id="payAmount"></span> Now</button>
+      </div>
+      <div class="summary-box reveal-right" id="summaryCol"></div>
+    </div>
+
+    <div id="processingWrap" class="pay-anim" style="display:none;">
+      <div class="loader-ring"></div>
+      <h3 style="color:var(--dark);">Processing your payment...</h3>
+      <p>Please do not close or refresh this page.</p>
+    </div>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/components.js"></script>
+<script>
+Auth.requireAuth();
+renderNavbar('restaurants');
+
+if(!Cart.get().length || !RT.get('rt_checkout_address', null)){ window.location.href = 'cart.html'; }
+
+const totals = Cart.totals(RT.get('rt_applied_coupon', null));
+document.getElementById('payAmount').textContent = RT.fmt(totals.grandTotal);
+document.getElementById('summaryCol').innerHTML = `
+  <h3 style="color:var(--dark);margin-bottom:18px;">Order Summary</h3>
+  ${Cart.detailedItems().map(f=>`<div class="summary-row"><span>${f.qty} × ${f.name}</span><span>${RT.fmt(f.price*f.qty)}</span></div>`).join('')}
+  <div class="summary-row total"><span>Amount Payable</span><span>${RT.fmt(totals.grandTotal)}</span></div>
+`;
+
+const methods = [
+  { id: 'upi', label: 'UPI', sub: 'Pay via any UPI app', icon: 'fa-solid fa-indian-rupee-sign' },
+  { id: 'gpay', label: 'Google Pay', sub: 'Fast & secure', icon: 'fa-brands fa-google-pay' },
+  { id: 'phonepe', label: 'PhonePe', sub: 'UPI & wallet', icon: 'fa-solid fa-mobile-screen' },
+  { id: 'paytm', label: 'Paytm', sub: 'Wallet & UPI', icon: 'fa-solid fa-wallet' },
+  { id: 'credit', label: 'Credit Card', sub: 'Visa, MasterCard, RuPay', icon: 'fa-regular fa-credit-card' },
+  { id: 'debit', label: 'Debit Card', sub: 'All major banks', icon: 'fa-solid fa-credit-card' },
+  { id: 'netbanking', label: 'Net Banking', sub: 'All major banks supported', icon: 'fa-solid fa-building-columns' },
+  { id: 'wallet', label: 'RT Wallet', sub: 'Balance: ₹500.00', icon: 'fa-solid fa-wallet' },
+  { id: 'cod', label: 'Cash on Delivery', sub: 'Pay when your order arrives', icon: 'fa-solid fa-money-bill-wave' }
+];
+let selected = 'upi';
+
+function renderOptions(){
+  document.getElementById('payOptions').innerHTML = methods.map(m=>`
+    <div class="pay-option ${selected===m.id?'selected':''}" data-id="${m.id}">
+      <div class="icon"><i class="${m.icon}"></i></div>
+      <div><b style="color:var(--dark);font-size:14.5px;display:block;">${m.label}</b><span style="font-size:12px;">${m.sub}</span></div>
+      <div class="radio"></div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.pay-option').forEach(el=>{
+    el.addEventListener('click', ()=>{ selected = el.dataset.id; renderOptions(); });
+  });
+}
+renderOptions();
+
+document.getElementById('payNowBtn').addEventListener('click', ()=>{
+  document.getElementById('payWrap').style.display = 'none';
+  document.getElementById('processingWrap').style.display = 'flex';
+  setTimeout(()=>{
+    const address = RT.get('rt_checkout_address', {});
+    const methodLabel = methods.find(m=>m.id===selected)?.label || 'Online Payment';
+    const order = Orders.create(address, methodLabel);
+    window.location.href = 'order-success.html?id=' + order.id;
+  }, 2200);
+});
+</script>
+</body>
+</html>
