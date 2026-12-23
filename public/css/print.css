@@ -1,0 +1,11 @@
+@page{size:auto;margin:14mm}
+body{background:#fff!important;padding:0!important;color:black;font-size:11pt}
+body>*:not(main),.print-actions,dialog,#toast{display:none!important}
+.receipt-view{width:100%;max-width:none;margin:0;padding:0}
+#receipt{box-shadow:none;border:0;padding:0;margin:0;max-width:100%}
+#receipt p,#receipt small,#receipt b{color:black}
+#receipt .wordmark{width:150px;print-color-adjust:exact}
+#receipt .receipt-info,#receipt .totals,#receipt tr{break-inside:avoid}
+#receipt table{width:100%;font-size:10.5pt}
+#receipt thead{display:table-header-group}
+#receipt th,#receipt td{padding:8px 4px}
