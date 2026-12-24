@@ -1,0 +1,10 @@
+<svg width="140" height="48" viewBox="0 0 140 48" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="GitHub">
+  <title>GitHub</title>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="1" y="3" width="138" height="44" rx="16" fill="#47535F"/>
+    <rect x="1" y="1" width="138" height="43" rx="15" fill="#20272E" stroke="#47535F" stroke-width="1.25"/>
+    <g transform="translate(15 12) scale(.88)" fill="none" color="#FFFFFF" stroke="#FFFFFF" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></g>
+    <text x="44" y="28.4" font-size="16" font-weight="700" fill="#FFFFFF">GitHub</text>
+    <path transform="translate(112 16)" d="M1 12 12 1M3 1h9v9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".83"/>
+  </g>
+</svg>
